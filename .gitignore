@@ -1,0 +1,24 @@
+# dependencies
+node_modules/
+miniprogram_npm/
+
+# secrets and local env
+.env
+.env.*
+*.key
+*.pem
+*.p12
+
+# WeChat devtools local config
+project.private.config.json
+
+# build output
+dist/
+build/
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
