@@ -1,0 +1,83 @@
+<view class="container">
+  <view class="state card" wx:if="{{loading}}">
+    <view class="spinner"></view>
+    <view class="state-title">正在查询 {{name}}</view>
+    <view class="muted state-sub">首次查询需要向官方 API 拉取数据，请稍候</view>
+  </view>
+
+  <view class="state card" wx:elif="{{error}}">
+    <view class="state-title">查询失败</view>
+    <view class="muted state-sub">{{error}}</view>
+    <button class="btn-primary retry-btn" bindtap="onRetry">重试</button>
+  </view>
+
+  <block wx:else>
+    <view class="card player-card">
+      <view class="avatar">{{player.initial}}</view>
+      <view class="player-main">
+        <view class="player-name">{{player.name}}</view>
+        <view class="player-meta">
+          <text class="tag">{{player.shardLabel}}</text>
+          <text class="tag" wx:if="{{player.clanId}}">战队 {{player.clanId}}</text>
+          <text class="tag {{player.banOk ? 'tag-ok' : 'tag-warn'}}">{{player.banLabel}}</text>
+        </view>
+        <view class="account-id muted" bindtap="onCopyAccountId">ID {{player.accountId}} · 点击复制</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="section-head">
+        <text class="section-title">当前赛季</text>
+        <text class="muted small" wx:if="{{fetchedAt}}">更新于 {{fetchedAt}}</text>
+      </view>
+
+      <block wx:if="{{seasonTabs.length}}">
+        <scroll-view class="tabs" scroll-x enable-flex>
+          <view
+            class="tab {{index === activeTab ? 'tab-active' : ''}}"
+            wx:for="{{seasonTabs}}"
+            wx:key="key"
+            data-index="{{index}}"
+            bindtap="onTabTap"
+          >{{item.label}}</view>
+        </scroll-view>
+
+        <view class="stat-grid" wx:if="{{activeSeason}}">
+          <view class="stat-cell" wx:for="{{activeSeason.cards}}" wx:key="label">
+            <view class="stat-value">{{item.value}}</view>
+            <view class="stat-label muted">{{item.label}}</view>
+          </view>
+        </view>
+
+        <view class="rows" wx:if="{{activeSeason}}">
+          <view class="row" wx:for="{{activeSeason.rows}}" wx:key="label">
+            <text class="muted">{{item.label}}</text>
+            <text class="row-value">{{item.value}}</text>
+          </view>
+        </view>
+      </block>
+
+      <view class="empty muted" wx:else>该玩家本赛季暂无排位/匹配记录</view>
+    </view>
+
+    <view class="card">
+      <view class="section-head">
+        <text class="section-title">近期对局</text>
+        <text class="muted small">最近 {{matches.length}} 场</text>
+      </view>
+
+      <view class="match" wx:for="{{matches}}" wx:key="matchId">
+        <view class="{{item.placeClass}}">{{item.place}}</view>
+        <view class="match-main">
+          <view class="match-title">{{item.mapName}} · {{item.mode}}</view>
+          <view class="match-sub muted">{{item.matchType}} · K/A/D {{item.kda}} · 伤害 {{item.damage}} · 存活 {{item.survived}}</view>
+        </view>
+        <view class="match-time muted">{{item.time}}</view>
+      </view>
+
+      <view class="empty muted" wx:if="{{!matches.length}}">最近 14 天内没有可展示的对局</view>
+    </view>
+
+    <view class="footer-note">非官方工具 · 与 KRAFTON 无关联 · 数据来源：PUBG Developer API</view>
+  </block>
+</view>

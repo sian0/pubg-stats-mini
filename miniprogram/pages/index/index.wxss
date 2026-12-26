@@ -1,0 +1,104 @@
+.hero {
+  padding: 24rpx 8rpx 40rpx;
+}
+
+.hero-title {
+  font-size: 52rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+  color: #f2c94c;
+}
+
+.hero-sub {
+  margin-top: 12rpx;
+  font-size: 26rpx;
+}
+
+.field-label {
+  font-size: 24rpx;
+  color: #8b93a1;
+  margin-bottom: 12rpx;
+}
+
+.input {
+  height: 88rpx;
+  padding: 0 24rpx;
+  margin-bottom: 28rpx;
+  border-radius: 16rpx;
+  background: #10131a;
+  border: 1rpx solid #2b313d;
+  color: #e8eaed;
+  font-size: 30rpx;
+}
+
+.input-ph {
+  color: #596172;
+}
+
+.picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 88rpx;
+  padding: 0 24rpx;
+  margin-bottom: 32rpx;
+  border-radius: 16rpx;
+  background: #10131a;
+  border: 1rpx solid #2b313d;
+  font-size: 30rpx;
+}
+
+.picker-arrow {
+  color: #8b93a1;
+}
+
+.search-btn {
+  height: 88rpx;
+  line-height: 88rpx;
+  font-size: 30rpx;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.card-title {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.clear {
+  font-size: 24rpx;
+  color: #8b93a1;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  padding: 12rpx 22rpx;
+  border-radius: 999rpx;
+  background: #10131a;
+  border: 1rpx solid #2b313d;
+  font-size: 26rpx;
+}
+
+.chip-shard {
+  font-size: 20rpx;
+  color: #8b93a1;
+}
+
+.tips-line {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  line-height: 1.7;
+}

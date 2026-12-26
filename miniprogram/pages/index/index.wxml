@@ -1,0 +1,52 @@
+<view class="container">
+  <view class="hero">
+    <view class="hero-title">PUBG 战绩查询</view>
+    <view class="hero-sub muted">输入玩家昵称，查看当前赛季数据与近期对局</view>
+  </view>
+
+  <view class="card">
+    <view class="field-label">玩家昵称</view>
+    <input
+      class="input"
+      value="{{name}}"
+      placeholder="例如 Shroud"
+      placeholder-class="input-ph"
+      maxlength="64"
+      confirm-type="search"
+      bindinput="onNameInput"
+      bindconfirm="onSubmit"
+    />
+
+    <view class="field-label">所在平台</view>
+    <picker mode="selector" range="{{shards}}" range-key="label" value="{{shardIndex}}" bindchange="onShardChange">
+      <view class="picker">
+        <text>{{shards[shardIndex].label}}</text>
+        <text class="picker-arrow">▾</text>
+      </view>
+    </picker>
+
+    <button class="btn-primary search-btn" bindtap="onSubmit">查询战绩</button>
+  </view>
+
+  <view class="card" wx:if="{{history.length}}">
+    <view class="card-head">
+      <text class="card-title">最近查询</text>
+      <text class="clear" bindtap="onClearHistory">清空</text>
+    </view>
+    <view class="chips">
+      <view class="chip" wx:for="{{history}}" wx:key="key" data-index="{{index}}" bindtap="onTapHistory">
+        <text>{{item.name}}</text>
+        <text class="chip-shard">{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card tips">
+    <view class="card-title">说明</view>
+    <view class="tips-line muted">· 仅支持 PUBG 端游（PC / 主机 / Kakao），不含手游数据</view>
+    <view class="tips-line muted">· 数据来自官方 PUBG Developer API，对局入库可能有延迟</view>
+    <view class="tips-line muted">· 昵称与平台绑定，改名后请用新昵称查询</view>
+  </view>
+
+  <view class="footer-note">非官方工具 · 与 KRAFTON 无关联 · 数据来源：PUBG Developer API</view>
+</view>

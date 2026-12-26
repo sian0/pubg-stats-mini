@@ -1,0 +1,16 @@
+{
+  "name": "pubg-stats-mini-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Backend proxy for the PUBG Stats mini program. Keeps the official PUBG API key server-side and caches responses.",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test"
+  }
+}
